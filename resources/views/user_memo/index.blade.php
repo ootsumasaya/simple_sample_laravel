@@ -4,6 +4,13 @@
             {{ __('Memo') }}
         </h2>
     </x-slot>
+    <button
+        class="bg-blue-500 hover:bg-blue-700 text-white font-bold m-6 py-2 px-4 rounded"
+        type="button"
+        onclick="location.href='{{ route('user_memo.create') }}'"
+    >
+        {{ __('新規登録') }}
+    </button>
     <div class="py-12">
         @if ($memos->count() > 0)
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">

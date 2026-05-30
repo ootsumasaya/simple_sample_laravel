@@ -27,7 +27,7 @@ class UserMemoController extends Controller
      */
     public function create()
     {
-        //
+        return view('user_memo.create');
     }
 
     /**
@@ -35,7 +35,10 @@ class UserMemoController extends Controller
      */
     public function store(StoreUserMemoRequest $request)
     {
-        //
+        $validated = $request->validated();
+        $validated['user_id'] = Auth::id();
+        UserMemo::create($validated);
+        return redirect()->route('user_memo.index')->with('success', 'Memo created successfully');
     }
 
     /**

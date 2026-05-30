@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class StoreUserMemoRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class StoreUserMemoRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return $this->user() == Auth::user();
     }
 
     /**
@@ -23,7 +24,7 @@ class StoreUserMemoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'content' => 'required|string|max:4294967295',
         ];
     }
 }
