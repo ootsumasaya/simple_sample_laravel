@@ -19,6 +19,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/user_memo', [UserMemoController::class, 'index'])->name('user_memo.index');
     Route::get('/user_memo/create', [UserMemoController::class, 'create'])->name('user_memo.create');
     Route::post('/user_memo/store', [UserMemoController::class, 'store'])->name('user_memo.store');
+    Route::get('/user_memo/edit/{userMemo}', [UserMemoController::class, 'edit'])->name('user_memo.edit');
+    Route::patch('/user_memo/update/{userMemo}', [UserMemoController::class, 'update'])->name('user_memo.update');
 });
 
 require __DIR__.'/auth.php';

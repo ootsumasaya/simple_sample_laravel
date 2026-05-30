@@ -54,7 +54,9 @@ class UserMemoController extends Controller
      */
     public function edit(UserMemo $userMemo)
     {
-        //
+        return view('user_memo.edit',[
+            'userMemo' => $userMemo,
+        ]);
     }
 
     /**
@@ -62,7 +64,10 @@ class UserMemoController extends Controller
      */
     public function update(UpdateUserMemoRequest $request, UserMemo $userMemo)
     {
-        //
+        $validated = $request->validated();
+        $validated['user_id'] = Auth::id();
+        $userMemo->update($validated);
+        return redirect()->route('user_memo.index')->with('success', 'Memo updated successfully');
     }
 
     /**

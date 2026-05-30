@@ -20,6 +20,15 @@
                             <p class="text-gray-800">{{ $memo->content }}</p>
                             <small class="text-gray-500">{{ $memo->created_at->format('Y-m-d H:i') }}</small>
                         </div>
+                        <div class="flex-none">
+                            <button
+                                class="bg-blue-500 hover:bg-blue-700 text-white font-bold m-6 py-2 px-4 rounded"
+                                type="button"
+                                onclick="location.href='{{ route('user_memo.edit', ['userMemo'=>$memo]) }}'"
+                            >
+                                編集
+                            </button>
+                        </div>
                     </div>
                 @endforeach
             </div>
