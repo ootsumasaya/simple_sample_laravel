@@ -13,13 +13,6 @@ class UserMemo extends Model
 
     protected $fillable = ['content', 'user_id'];
 
-    public function validated_data(){
-        $validated = $this->validateWithBag([
-            'content' => 'required|string',
-        ]);
-        $validated['user_id'] = Auth::id();
-    }
-
     public function user()
     {
         return $this -> belongsTo(User::class);
