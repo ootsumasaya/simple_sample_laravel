@@ -17,7 +17,7 @@
                 @foreach ($memos as $memo)
                     <div class="flex">
                         <div class="p-6 border-b flex-auto">
-                            <p class="text-gray-800">{{ $memo->content }}</p>
+                            <p class="text-gray-800 whitespace-pre-wrap break-all line-clamp-3">{{ $memo->content }}</p>
                             <small class="text-gray-500">{{ $memo->created_at->format('Y-m-d H:i') }}</small>
                         </div>
                         <div class="flex-none">
