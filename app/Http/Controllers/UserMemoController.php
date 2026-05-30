@@ -75,6 +75,7 @@ class UserMemoController extends Controller
      */
     public function destroy(UserMemo $userMemo)
     {
-        //
+        $userMemo->delete();
+        return redirect()->route('user_memo.index')->with('success', 'Memo deleted successfully');
     }
 }

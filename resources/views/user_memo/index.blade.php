@@ -28,6 +28,17 @@
                             >
                                 編集
                             </button>
+                            <form action="{{ route('user_memo.destroy', ['userMemo'=>$memo]) }}" method="POST" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button
+                                    class="bg-red-500 hover:bg-red-700 text-white font-bold m-6 py-2 px-4 rounded"
+                                    type="submit"
+                                    onclick="return confirm('このメモを削除してもよろしいですか？');"
+                                >
+                                    削除
+                                </button>
+                            </form>
                         </div>
                     </div>
                 @endforeach
