@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserMemoRequest;
 use App\Http\Requests\UpdateUserMemoRequest;
+use Illuminate\Support\Facades\Auth;
 use App\Models\UserMemo;
 
 class UserMemoController extends Controller
@@ -13,7 +14,12 @@ class UserMemoController extends Controller
      */
     public function index()
     {
-        //
+        $user = Auth::user();
+        $memos = $user->user_memos;
+        return view('user_memo.index', [
+            'user' => $user,
+            'memos' => $memos,
+        ]);
     }
 
     /**

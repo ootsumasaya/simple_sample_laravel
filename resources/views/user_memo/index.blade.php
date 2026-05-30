@@ -1,0 +1,23 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Memo') }}
+        </h2>
+    </x-slot>
+    <div class="py-12">
+        @if ($memos->count() > 0)
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                @foreach ($memos as $memo)
+                    <div class="flex">
+                        <div class="p-6 border-b flex-auto">
+                            <p class="text-gray-800">{{ $memo->content }}</p>
+                            <small class="text-gray-500">{{ $memo->created_at->format('Y-m-d H:i') }}</small>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <p class="text-gray-500">メモがありません</p>
+        @endif
+    </div>
+</x-app-layout>
