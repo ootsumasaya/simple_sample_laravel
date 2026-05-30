@@ -1,0 +1,51 @@
+version: '1'
+services:
+  nginx:
+    container_name: "nginx"
+    build:
+      context: ./docker/nginx
+    depends_on:
+      - app
+    ports:
+      - 80:80
+    volumes:
+      - ./:/src
+
+  app:
+    container_name: "app"
+    build:
+      context: ./docker/php
+    depends_on:
+      - mysql
+    volumes:
+      # 全体をマウント
+      - ./:/src
+      # 依存ライブラリ群を名前付きボリュームで上書きしてホストから切り離す
+      - node_modules:/src/node_modules
+      - vendor:/src/vendor
+      # PHPの設定を指定しやすいようにバインディングマウントでコンテナ内から見えるようにする
+      - ./docker/php/php.ini:/usr/local/etc/php/php.ini
+
+  mysql:
+    image: mysql:8.0.37
+    # 1回のリクエストで受け取れるデータのサイズを上げておく
+    command: --max_allowed_packet=32505856
+    container_name: "mysql"
+    volumes:
+      - ./docker/mysql:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=laravel
+    ports:
+      - 3306:3306
+
+  redis:
+    image: redis:alpine
+    container_name: "redis"
+    ports:
+      - 6379:6379
+
+# 隔離のための名前付きボリューム
+volumes:
+  node_modules:
+  vendor:
