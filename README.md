@@ -59,3 +59,10 @@ php artisan breeze:install blade
 npm install
 php artisan migrate
 ```
+
+## UserにメモのCRUDを追加
+```bash
+# テーブル,モデルなどを作成
+php artisan make:model UserMemo -a
+php artisan migrate
+```
