@@ -7,7 +7,7 @@
     <button
         class="bg-blue-500 hover:bg-blue-700 text-white font-bold m-6 py-2 px-4 rounded"
         type="button"
-        onclick="location.href='{{ route('user_memo.create') }}'"
+        onclick="location.href='{{ route('user_memos.create') }}'"
     >
         {{ __('新規登録') }}
     </button>
@@ -24,11 +24,11 @@
                             <button
                                 class="bg-blue-500 hover:bg-blue-700 text-white font-bold m-6 py-2 px-4 rounded"
                                 type="button"
-                                onclick="location.href='{{ route('user_memo.edit', ['userMemo'=>$memo]) }}'"
+                                onclick="location.href='{{ route('user_memos.edit', ['user_memo'=>$memo]) }}'"
                             >
                                 編集
                             </button>
-                            <form action="{{ route('user_memo.destroy', ['userMemo'=>$memo]) }}" method="POST" class="inline">
+                            <form action="{{ route('user_memos.destroy', ['user_memo'=>$memo]) }}" method="POST" class="inline">
                                 @csrf
                                 @method('DELETE')
                                 <button
@@ -42,7 +42,7 @@
                             <button
                                 class="bg-green-500 hover:bg-green-700 text-white font-bold m-6 py-2 px-4 rounded"
                                 type="button"
-                                onclick="location.href='{{ route('user_memo.show', ['userMemo'=>$memo]) }}'"
+                                onclick="location.href='{{ route('user_memos.show', ['user_memo'=>$memo]) }}'"
                             >
                                 詳細
                             </button>

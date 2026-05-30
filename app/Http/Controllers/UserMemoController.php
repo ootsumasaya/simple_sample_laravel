@@ -16,7 +16,7 @@ class UserMemoController extends Controller
     {
         $user = Auth::user();
         $memos = $user->user_memos;
-        return view('user_memo.index', [
+        return view('user_memos.index', [
             'user' => $user,
             'memos' => $memos,
         ]);
@@ -27,7 +27,7 @@ class UserMemoController extends Controller
      */
     public function create()
     {
-        return view('user_memo.create');
+        return view('user_memos.create');
     }
 
     /**
@@ -38,46 +38,46 @@ class UserMemoController extends Controller
         $validated = $request->validated();
         $validated['user_id'] = Auth::id();
         UserMemo::create($validated);
-        return redirect()->route('user_memo.index')->with('success', 'Memo created successfully');
+        return redirect()->route('user_memos.index')->with('success', 'Memo created successfully');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(UserMemo $userMemo)
+    public function show(UserMemo $user_memo)
     {
-        return view('user_memo.show', [
-            'userMemo' => $userMemo,
+        return view('user_memos.show', [
+            'user_memo' => $user_memo,
         ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(UserMemo $userMemo)
+    public function edit(UserMemo $user_memo)
     {
-        return view('user_memo.edit',[
-            'userMemo' => $userMemo,
+        return view('user_memos.edit',[
+            'user_memo' => $user_memo,
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateUserMemoRequest $request, UserMemo $userMemo)
+    public function update(UpdateUserMemoRequest $request, UserMemo $user_memo)
     {
         $validated = $request->validated();
         $validated['user_id'] = Auth::id();
-        $userMemo->update($validated);
-        return redirect()->route('user_memo.index')->with('success', 'Memo updated successfully');
+        $user_memo->update($validated);
+        return redirect()->route('user_memos.index')->with('success', 'Memo updated successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(UserMemo $userMemo)
+    public function destroy(UserMemo $user_memo)
     {
-        $userMemo->delete();
-        return redirect()->route('user_memo.index')->with('success', 'Memo deleted successfully');
+        $user_memo->delete();
+        return redirect()->route('user_memos.index')->with('success', 'Memo deleted successfully');
     }
 }
