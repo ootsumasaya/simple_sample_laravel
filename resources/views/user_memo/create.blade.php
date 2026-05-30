@@ -9,7 +9,7 @@
             @csrf
             <div>
                 <label>内容</label>
-                <input type="text" name="content" value="{{ old('content') }}">
+                <textarea type="text" name="content" class="w-full border rounded py-2 px-4 h-32">{{ old('content') }}</textarea>
                 @error('content')
                     <div style="color: red;">{{ $message }}</div>
                 @enderror
