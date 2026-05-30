@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/user_memo/edit/{userMemo}', [UserMemoController::class, 'edit'])->name('user_memo.edit');
     Route::patch('/user_memo/update/{userMemo}', [UserMemoController::class, 'update'])->name('user_memo.update');
     Route::delete('/user_memo/destroy/{userMemo}', [UserMemoController::class, 'destroy'])->name('user_memo.destroy');
+    Route::get('/user_memo/show/{userMemo}', [UserMemoController::class, 'show'])->name('user_memo.show');
 });
 
 require __DIR__.'/auth.php';

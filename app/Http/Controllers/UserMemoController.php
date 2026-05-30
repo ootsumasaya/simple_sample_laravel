@@ -46,7 +46,9 @@ class UserMemoController extends Controller
      */
     public function show(UserMemo $userMemo)
     {
-        //
+        return view('user_memo.show', [
+            'userMemo' => $userMemo,
+        ]);
     }
 
     /**

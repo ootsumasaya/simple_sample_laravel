@@ -39,6 +39,13 @@
                                     削除
                                 </button>
                             </form>
+                            <button
+                                class="bg-green-500 hover:bg-green-700 text-white font-bold m-6 py-2 px-4 rounded"
+                                type="button"
+                                onclick="location.href='{{ route('user_memo.show', ['userMemo'=>$memo]) }}'"
+                            >
+                                詳細
+                            </button>
                         </div>
                     </div>
                 @endforeach
