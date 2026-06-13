@@ -1,5 +1,5 @@
 # simple_sample_laravel
-## docker
+## 環境構築
 ```bash
 # 立ち上げ
 docker compose up -d
@@ -49,3 +49,13 @@ php artisan migrate
 ```
 
 http://localhost/ にアクセスして `Let's get started` が出れば成功
+
+## 認証機能
+```bash
+# breezeを導入
+composer require laravel/breeze --dev
+# bladeテンプレートで認証機能を作る
+php artisan breeze:install blade
+npm install
+php artisan migrate
+```
